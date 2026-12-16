@@ -13,11 +13,17 @@ ROOT_DIR = BASE_DIR.parent
 load_dotenv(BASE_DIR / ".env")
 load_dotenv(ROOT_DIR / ".env")
 
+IS_VERCEL = bool(os.getenv("VERCEL") or os.getenv("VERCEL_ENV"))
+
 SECRET_KEY = os.getenv(
     "DJANGO_SECRET_KEY",
     "django-insecure-routeguard-local-dev-key-change-in-production",
 )
-DEBUG = os.getenv("DJANGO_DEBUG", "True").lower() in ("true", "1", "yes")
+DEBUG = os.getenv("DJANGO_DEBUG", "False" if IS_VERCEL else "True").lower() in (
+    "true",
+    "1",
+    "yes",
+)
 
 ALLOWED_HOSTS = [
     h.strip()
@@ -29,6 +35,17 @@ ALLOWED_HOSTS = [
 RENDER_EXTERNAL_HOSTNAME = os.getenv("RENDER_EXTERNAL_HOSTNAME")
 if RENDER_EXTERNAL_HOSTNAME and RENDER_EXTERNAL_HOSTNAME not in ALLOWED_HOSTS:
     ALLOWED_HOSTS.append(RENDER_EXTERNAL_HOSTNAME)
+
+# Vercel automatic deployment hostnames (never wildcard)
+VERCEL_HOSTS: list[str] = []
+for env_name in ("VERCEL_URL", "VERCEL_BRANCH_URL", "VERCEL_PROJECT_PRODUCTION_URL"):
+    raw_host = os.getenv(env_name, "").strip()
+    if raw_host:
+        clean_host = raw_host.removeprefix("https://").removeprefix("http://").rstrip("/")
+        if clean_host and clean_host not in ALLOWED_HOSTS:
+            ALLOWED_HOSTS.append(clean_host)
+        if clean_host and clean_host not in VERCEL_HOSTS:
+            VERCEL_HOSTS.append(clean_host)
 
 INSTALLED_APPS = [
     "django.contrib.admin",
@@ -84,10 +101,12 @@ if DATABASE_URL:
         )
     }
 else:
+    # Vercel serverless filesystem is read-only under /var/task; use /tmp if SQLite is ever touched
+    sqlite_path = Path("/tmp/db.sqlite3") if IS_VERCEL else (BASE_DIR / "db.sqlite3")
     DATABASES = {
         "default": {
             "ENGINE": "django.db.backends.sqlite3",
-            "NAME": BASE_DIR / "db.sqlite3",
+            "NAME": sqlite_path,
         }
     }
 
@@ -124,7 +143,7 @@ STATIC_URL = "/static/"
 STATIC_ROOT = BASE_DIR / "staticfiles"
 STORAGES = {
     "staticfiles": {
-        "BACKEND": "whitenoise.storage.CompressedManifestStaticFilesStorage",
+        "BACKEND": "whitenoise.storage.CompressedStaticFilesStorage",
     },
 }
 
@@ -138,6 +157,10 @@ CORS_ALLOWED_ORIGINS = [
     ).split(",")
     if o.strip()
 ]
+for vhost in VERCEL_HOSTS:
+    origin = f"https://{vhost}"
+    if origin not in CORS_ALLOWED_ORIGINS:
+        CORS_ALLOWED_ORIGINS.append(origin)
 CORS_ALLOW_CREDENTIALS = False
 
 CSRF_TRUSTED_ORIGINS = [
@@ -148,6 +171,10 @@ CSRF_TRUSTED_ORIGINS = [
     ).split(",")
     if o.strip()
 ]
+for vhost in VERCEL_HOSTS:
+    origin = f"https://{vhost}"
+    if origin not in CSRF_TRUSTED_ORIGINS:
+        CSRF_TRUSTED_ORIGINS.append(origin)
 
 if not DEBUG:
     SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")

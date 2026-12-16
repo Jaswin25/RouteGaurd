@@ -3,7 +3,7 @@ import type { GeocodeSuggestion, RouteEvaluationRequest, RouteEvaluationResponse
 import type { HeatmapRequest, HeatmapResponse } from '../types/weather';
 
 const API_BASE_URL =
-  import.meta.env.VITE_API_BASE_URL || 'http://localhost:8000/api';
+  import.meta.env.VITE_API_BASE_URL || '/api';
 
 export const apiClient = axios.create({
   baseURL: API_BASE_URL,
