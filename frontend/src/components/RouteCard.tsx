@@ -45,7 +45,7 @@ export function RouteCard({
           : 'border-slate-200 hover:border-slate-300 shadow-xs'
       }`}
     >
-      <div className="p-3 space-y-2">
+      <div className="p-2.5 space-y-1.5">
         {/* Top Row: Name & Status Badges */}
         <div className="flex items-start justify-between gap-2">
           <div className="min-w-0">

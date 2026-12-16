@@ -108,7 +108,7 @@ export function AddressAutocomplete({
             setIsOpen(true);
           }}
           onKeyDown={handleKeyDown}
-          className="w-full rounded-lg border border-slate-300 bg-white pl-7 pr-7 py-1.5 text-xs text-slate-900 placeholder:text-slate-400 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20 disabled:bg-slate-100 disabled:text-slate-500 transition-colors"
+          className="w-full rounded-lg border border-slate-300 bg-white pl-7 pr-7 py-1 text-xs text-slate-900 placeholder:text-slate-400 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20 disabled:bg-slate-100 disabled:text-slate-500 transition-colors"
         />
 
         <div className="absolute right-2 flex items-center gap-1">

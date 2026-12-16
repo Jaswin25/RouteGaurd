@@ -28,13 +28,13 @@ export function Header({
 
   return (
     <>
-      <header className="h-11 shrink-0 bg-slate-900 text-white border-b border-slate-800 px-3 sm:px-4 flex items-center justify-between gap-2.5 z-40">
+      <header className="h-10 shrink-0 bg-slate-900 text-white border-b border-slate-800 px-3 flex items-center justify-between gap-2 z-40">
         <div className="flex items-center gap-2 min-w-0">
-          <div className="h-7 w-7 rounded-md bg-blue-600 flex items-center justify-center shadow-xs shrink-0">
-            <ShieldCheck className="h-4 w-4 text-white" />
+          <div className="h-6 w-6 rounded-md bg-blue-600 flex items-center justify-center shadow-xs shrink-0">
+            <ShieldCheck className="h-3.5 w-3.5 text-white" />
           </div>
           <div className="flex items-center gap-2 min-w-0">
-            <span className="text-sm font-semibold tracking-tight text-white">
+            <span className="text-xs font-semibold tracking-tight text-white">
               RouteGuard
             </span>
             <span className="hidden sm:inline-flex items-center gap-1 rounded-full bg-slate-800 border border-slate-700 px-2 py-0.5 text-[10px] font-medium text-slate-300 shrink-0">

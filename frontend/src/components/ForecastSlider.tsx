@@ -48,7 +48,7 @@ export function ForecastSlider({
   const disabled = !heatmap || isLoading;
 
   return (
-    <footer className="shrink-0 bg-white border-t border-slate-200 px-3 py-1.5 z-20">
+    <footer className="shrink-0 bg-white border-t border-slate-200 px-2.5 py-1 z-20">
       <div className="flex flex-wrap lg:flex-nowrap items-center gap-x-2.5 gap-y-1">
         {/* Playback Controls + Active Frame Indicator */}
         <div className="flex items-center justify-between sm:justify-start gap-2 w-full sm:w-auto shrink-0">

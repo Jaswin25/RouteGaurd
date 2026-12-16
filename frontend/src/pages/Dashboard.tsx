@@ -96,7 +96,7 @@ export function Dashboard() {
   );
 
   const sidebarContent = (
-    <div className="p-3 space-y-3">
+    <div className="p-2.5 space-y-2.5">
       <TripPlanner
         isLoading={isLoading}
         onSubmit={handlePlanSubmit}
@@ -197,16 +197,16 @@ export function Dashboard() {
 
       {/* Main Workspace: Desktop/Tablet (md+) 30/70 Split, Mobile (<md) Map + Collapsible Bottom Sheet */}
       <div className="flex-1 flex flex-col md:flex-row min-h-0 relative">
-        {/* Unified Responsive Sidebar (~28-30% on md+, Collapsible Bottom Drawer on <md) */}
+        {/* Unified Responsive Sidebar (~26-28% on md+, Collapsible Bottom Drawer on <md) */}
         <aside
-          className={`bg-slate-50 border-slate-200 flex flex-col z-30 md:static md:w-[295px] lg:w-[325px] xl:w-[350px] md:shrink-0 md:border-r md:border-t-0 md:rounded-none md:shadow-none md:max-h-none absolute inset-x-0 bottom-0 border-t rounded-t-2xl shadow-2xl transition-all duration-300 ${
-            mobileSheetOpen ? 'max-h-[74%]' : 'max-h-10'
+          className={`bg-slate-50 border-slate-200 flex flex-col z-30 md:static md:w-[270px] lg:w-[295px] xl:w-[320px] md:shrink-0 md:border-r md:border-t-0 md:rounded-none md:shadow-none md:max-h-none absolute inset-x-0 bottom-0 border-t rounded-t-2xl shadow-2xl transition-all duration-300 ${
+            mobileSheetOpen ? 'max-h-[68%]' : 'max-h-9'
           }`}
         >
           <button
             type="button"
             onClick={() => setMobileSheetOpen((prev) => !prev)}
-            className="md:hidden h-10 shrink-0 px-3.5 flex items-center justify-between border-b border-slate-200 bg-white rounded-t-2xl cursor-pointer"
+            className="md:hidden h-9 shrink-0 px-3 flex items-center justify-between border-b border-slate-200 bg-white rounded-t-2xl cursor-pointer"
           >
             <div className="flex items-center gap-2 min-w-0">
               <span className="h-1.5 w-8 rounded-full bg-slate-300 shrink-0" />
